@@ -9,7 +9,8 @@ These rules add to the core SKILL.md for learning screens. Everything in the cor
 
 ## Focus page
 
-- **R31** The main menu, footer and banners go away; a slim top bar keeps the title, a Back button and progress. The sidebar swaps its menu for the item's outline. The top bar always shows progress. On phones the title stays on one line, cut short with an ellipsis, and a tap on it shows the full title. The clock beside it uses R107's short form, so the title keeps its room.
+- **R31** The main menu, footer and banners go away; a slim top bar keeps the title, a Back button and progress. The sidebar swaps its menu for the item's outline. The top bar always shows progress. Under 768px the title may stay on one line, cut short with an ellipsis, only when the full title also shows in the page itself (for example as the heading above 'Question 1 of 4'). From 768px up it follows R99 and wraps to two lines before it is cut. A tap that shows the full title may stay, but it never counts as the only way to read it. The clock beside it uses R107's short form, so the title keeps its room.
+  Sources: Saraswathi round 7 judges (quiz-run title cut at 768 and 320 with the full title nowhere else on the page); GitHub Primer, Truncation (https://primer.style/accessibility/patterns/truncation): "For multiple truncated strings with unique text, offer a way for users to read the entire string"; R99's sources (W3C 1.4.10 Reflow: "without loss of information or functionality").
 - **R32** The outline marks each finished part with a check mark and shows a done count.
 - **R34** Each outline group shows done/total and its time (2/5 · 4.4 min); each part shows its own length.
 - **R33** There is one clear way to the next part: a Next button or auto-play.
@@ -51,6 +52,8 @@ These rules add to the core SKILL.md for learning screens. Everything in the cor
   Sources: Canvas idea "submission confirmation email"; Canvas forum "submission verification"; Capterra Canvas p2.
 - **R91** On a graded assignment, the grade and the teacher's feedback sit at the top.
   Sources: Capterra Canvas p1; Capterra Moodle p1 (page's AI summary); Miami Student column; George Mason student LMS survey (336 students).
+- **R127** Two deadlines on one item say how they relate. When an item has a due date and a later last date (a late hand-in window or cut-off), both sit together by the due date, and plain words say what each one means: "Due 3 Jan, 9:00 am. Late hand-ins accepted until 5 Jan, 9:00 am", plus what late costs if anything (marked late, a penalty). Never a bare second date under another name. Both dates show above the Hand in button at every width.
+  Sources: Saraswathi round 7 judges (both: "Due" and "Last date" with no explanation; at 768 and below "Last date" sits under Hand in); Moodle docs, Adding/editing an assignment (https://docs.moodle.org/405/en/Adding/editing_an_assignment): due date, "Submissions are still allowed after this date but will be marked as late", cut-off date, "After this date, the submit button will be hidden, and students will not be able to submit"; Canvas guide, Due dates and availability dates (https://community.canvaslms.com/docs/DOC-2628): "Student assignments submitted after the due date will be marked as late in the Gradebook", and the Until date is "the date and time when students can no longer submit the assignment."
 
 ## Certificates
 
@@ -70,4 +73,6 @@ These rules add to the core SKILL.md for learning screens. Everything in the cor
 - **R31 focus page hides the menu and footer vs digital-copy C14 (a page never renders or hides Header, Footer or `<main>`):** digital-copy wins on how. Put focus pages under their own route layout in `src/layout/` that places only the slim top bar and the outline sidebar around `<Outlet>`.
 - **R37 countdown and R40 green and red answers:** the countdown is the normal text colour until its last 5 minutes, then R93's red (R93 wins). Green is the site's own success colour; if it has none, use the closest palette colour and say so in the report.
 - **R50 current-question mark vs digital-copy (no `aria-*` or `role`):** digital-copy wins. The current question can't carry `aria-current`; the mark is visual only (border plus tick). Say so in the report.
-- **R31 one-line title vs R99 two lines:** no clash. The focus top bar is the one place a name may be cut to one line, because the full title is a tap away.
+- **R31 one-line title vs R99 two lines:** no clash. Under 768px the focus top bar is the one place a name may be cut to one line, and only when the full title also shows in the page itself; from 768px up R99 holds.
+- **R127 two deadlines vs digital-copy and the palette:** no clash. The dates follow R126 and C27. A late window is a status, so its words carry the meaning; no red unless the item is late (R114).
+- **R31 vs digital-copy:** no new clash. The full title in the page body is a normal heading in the focus page's own section.
