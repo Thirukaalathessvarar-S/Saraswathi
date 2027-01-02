@@ -28,8 +28,8 @@ These rules add to the core SKILL.md for learning screens. Everything in the cor
 - **R37** A time limit shows as a countdown near the question, in the normal text colour with a clock icon. In the last 5 minutes it turns R93's red, keeping the clock icon and "x min left", and a short notice tells the user once that 5 minutes are left.
   Sources: Saraswathi round 3 audit (R37 and R93 disagreed); Moodle forum, "Could we make the quiz timer better?" (https://moodle.org/mod/forum/discuss.php?d=312165): today the colour changes only "for the final 15 seconds", with a change "With 5 minutes to go" proposed; Canvas idea (https://community.canvaslms.com/t5/Canvas-Ideas/New-Quizzes-Improve-the-warning-when-a-student-is-running-out-of/idi-p/405506): Canvas New Quizzes warns at 60, 5 and 1 minutes left.
 - **R39** The result page opens with a summary: correct count, wrong count, total score.
-- **R40** Each answer can be reviewed afterwards, right in green and wrong in red. Only after the last try is used or results are published. Before that, show the score only.
-- **R47** Each reviewed question shows the points earned (3/3) beside a Correct or Incorrect tag. Only after the last try is used or results are published. Before that, show the score only.
+- **R40** Each answer can be reviewed afterwards by the learner, right in green and wrong in red. Only after the last try is used or results are published. Before that, show the score only.
+- **R47** Each reviewed question shows the learner the points earned (3/3) beside a Correct or Incorrect tag. Only after the last try is used or results are published. Before that, show the score only.
 
 ## Exam
 
@@ -71,6 +71,7 @@ These rules add to the core SKILL.md for learning screens. Everything in the cor
 ## When rules clash in this pack
 
 - **R31 focus page hides the menu and footer vs digital-copy C14 (a page never renders or hides Header, Footer or `<main>`):** digital-copy wins on how. Put focus pages under their own route layout in `src/layout/` that places only the slim top bar and the outline sidebar around `<Outlet>`.
+- **R40, R47 vs core R156:** no clash. "Only after the last try is used or results are published" limits what the learner sees; the person marking always sees the whole answer (R156).
 - **R37 countdown and R40 green and red answers:** the countdown is the normal text colour until its last 5 minutes, then R93's red (R93 wins). Green is the site's own success colour; if it has none, use the closest palette colour and say so in the report.
 - **R50 current-question mark vs digital-copy (no `aria-*` or `role`):** digital-copy wins. The current question can't carry `aria-current`; the mark is visual only (border plus tick). Say so in the report.
 - **R31 one-line title vs R99 two lines:** no clash. Under 768px the focus top bar is the one place a name may be cut to one line, and only when the full title also shows in the page itself; from 768px up R99 holds.
